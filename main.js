@@ -136,6 +136,7 @@ const I18N = {
 
 Object.assign(I18N.en, {"Tecnologia ultrassônica sem partes móveis, com recursos integrados de orientação e nivelamento. Desenvolvido para simplificar a instalação e ampliar as possibilidades de monitoramento.": "Ultrasonic technology with no moving parts and integrated orientation and leveling features. Designed to simplify installation and expand monitoring capabilities.", "Principais características": "Key specifications", "Grau de proteção": "IP rating", "Especificações de projeto sujeitas à validação final.": "Design specifications subject to final validation.", "Converse sobre sua aplicação →": "Discuss your application →", "TECNOLOGIA DE PONTA": "ADVANCED TECHNOLOGY", "Tecnologia ultrassônica": "Ultrasonic technology", "Medição de vento sem partes móveis.": "Wind measurement with no moving parts.", "Orientação integrada": "Integrated orientation", "Bússola digital para referência de norte.": "Digital compass for north reference.", "Nivelamento integrado": "Integrated leveling", "Inclinômetro para auxiliar a instalação.": "Inclinometer for installation assistance.", "Monitoramento ambiental": "Environmental monitoring", "Hardware preparado para futura integração de sensores de temperatura, umidade e pressão barométrica.": "Hardware designed for future integration of temperature, humidity and barometric pressure sensors.", "Comunicação industrial": "Industrial communication", "Interfaces RS-485 ou CAN.": "RS-485 or CAN interfaces.", "Robustez": "Robust design", "Projetado para ambientes exigentes.": "Designed for demanding environments."});
 Object.assign(I18N.pt, {"Tecnologia ultrassônica sem partes móveis, com recursos integrados de orientação e nivelamento. Desenvolvido para simplificar a instalação e ampliar as possibilidades de monitoramento.": "Tecnologia ultrassônica sem partes móveis, com recursos integrados de orientação e nivelamento. Desenvolvido para simplificar a instalação e ampliar as possibilidades de monitoramento.", "Principais características": "Principais características", "Grau de proteção": "Grau de proteção", "Especificações de projeto sujeitas à validação final.": "Especificações de projeto sujeitas à validação final.", "Converse sobre sua aplicação →": "Converse sobre sua aplicação →", "TECNOLOGIA DE PONTA": "TECNOLOGIA DE PONTA", "Tecnologia ultrassônica": "Tecnologia ultrassônica", "Medição de vento sem partes móveis.": "Medição de vento sem partes móveis.", "Orientação integrada": "Orientação integrada", "Bússola digital para referência de norte.": "Bússola digital para referência de norte.", "Nivelamento integrado": "Nivelamento integrado", "Inclinômetro para auxiliar a instalação.": "Inclinômetro para auxiliar a instalação.", "Monitoramento ambiental": "Monitoramento ambiental", "Hardware preparado para futura integração de sensores de temperatura, umidade e pressão barométrica.": "Hardware preparado para futura integração de sensores de temperatura, umidade e pressão barométrica.", "Comunicação industrial": "Comunicação industrial", "Interfaces RS-485 ou CAN.": "Interfaces RS-485 ou CAN.", "Robustez": "Robustez", "Projetado para ambientes exigentes.": "Projetado para ambientes exigentes."});
+I18N.en["Transformamos sensoriamento em inteligência."] = "We turn sensing into intelligence.";
 const i18nOriginalText = new WeakMap();
 const normalizeI18n = value => value.replace(/\s+/g, " ").trim();
 
@@ -165,9 +166,9 @@ function setLanguage(lang, save = true) {
   if (!I18N[lang]) lang = "pt";
   translateTextNodes(lang);
   document.documentElement.lang = lang === "pt" ? "pt-BR" : "en";
-  document.title = lang === "pt" ? "ConnSensy — Inteligência de Vento" : "ConnSensy — Wind Intelligence";
+  document.title = lang === "pt" ? "ConnSensy | Anemômetro Ultrassônico e Inteligência de Vento" : "ConnSensy | Ultrasonic Anemometer and Wind Intelligence";
   const meta = document.querySelector('meta[name="description"]');
-  if (meta) meta.content = lang === "pt" ? "ConnSensy — inteligência de vento para decisões críticas." : "ConnSensy — wind intelligence for critical decisions.";
+  if (meta) meta.content = lang === "pt" ? "Tecnologia ConnSensy para medição ultrassônica de velocidade e direção do vento, integração industrial e aplicações em segurança operacional, agricultura e energia." : "ConnSensy ultrasonic technology for wind speed and direction measurement, industrial integration and applications in operational safety, agriculture and energy.";
   document.querySelectorAll(".lang-btn").forEach(btn => {
     const active = btn.dataset.lang === lang;
     btn.classList.toggle("active", active);
@@ -176,7 +177,7 @@ function setLanguage(lang, save = true) {
   const menuToggle = document.querySelector(".menu-toggle");
   if (menuToggle) menuToggle.setAttribute("aria-label", lang === "pt" ? "Abrir menu" : "Open menu");
   window.CONNSENSY_LANG = lang;
-  if (save) localStorage.setItem("connsensy-language", lang);
+  if (save) { try { localStorage.setItem("connsensy-language", lang); } catch (_) {} }
 }
 
 document.querySelectorAll(".lang-btn").forEach(btn => btn.addEventListener("click", () => {
@@ -187,6 +188,5 @@ document.querySelectorAll(".lang-btn").forEach(btn => btn.addEventListener("clic
   }
 }));
 
-const savedLanguage = localStorage.getItem("connsensy-language");
-const browserLanguage = (navigator.language || "pt-BR").toLowerCase().startsWith("pt") ? "pt" : "en";
-setLanguage(savedLanguage || browserLanguage, Boolean(savedLanguage));
+let savedLanguage; try { savedLanguage = localStorage.getItem("connsensy-language"); } catch (_) {}
+setLanguage(savedLanguage || "pt", Boolean(savedLanguage));

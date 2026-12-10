@@ -224,7 +224,7 @@ section {
 .hero-photo-layer {
     position:absolute;
     inset:0;
-    background:linear-gradient(to top,rgba(8,31,59,.16),transparent 42%),url("imagens/hero-operacao-portuaria.png") center/cover no-repeat
+    background:linear-gradient(to top,rgba(8,31,59,.16),transparent 42%),url("imagens/hero-operacao-portuaria.webp") center/cover no-repeat
 }
 
 .hero-overlay {
@@ -594,19 +594,19 @@ section {
 }
 
 .crane {
-    background:url("imagens/cranesafety.png") center/cover
+    background:url("imagens/cranesafety.webp") center/cover
 }
 
 .spray {
-    background:url("imagens/smartspraying.png") center/cover
+    background:url("imagens/smartspraying.webp") center/cover
 }
 
 .port {
-    background:url("imagens/portoperations.png") center/cover
+    background:url("imagens/portoperations.webp") center/cover
 }
 
 .windfarm {
-    background:url("imagens/windfarmmonitoring.png") center/cover
+    background:url("imagens/windfarmmonitoring.webp") center/cover
 }
 
 .solution-content {

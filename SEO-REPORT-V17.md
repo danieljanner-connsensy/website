@@ -1,0 +1,12 @@
+# Relatório SEO V17
+- HTML inicial em português, título e descrição específicos; idioma do navegador não altera automaticamente o conteúdo. Inglês permanece disponível por seleção. Não há URLs independentes por idioma nem hreflang nesta versão.
+- Canonical: https://www.connsensy.com/. CNAME original preservado.
+- Dados estruturados Organization, WebSite e WebPage, sem avaliações ou alegações de certificação.
+- Favicon quadrado 96 px e ICO; variantes 48 e 192 px disponíveis.
+- Open Graph e Twitter Card com imagem de operação portuária existente, recortada em 1200 × 630.
+- Seis imagens convertidas para WebP: 13,907,869 para 1,466,526 bytes (redução de 89,5% nesses recursos, não no tempo total de carregamento). PNG originais preservados.
+- Imagem do produto com lazy loading e texto alternativo; hero com preload.
+- Página 404 para URLs antigas inexistentes; não foi confirmado o endereço exato de Agricultura. Não há redirecionamento HTTP 301 configurado.
+- Formulário e endpoint preservados; não foi enviado e-mail de teste.
+- Não foram executados testes reais em navegador, Lighthouse, Google ou Bing. A indexação e o favicon dependem de novo rastreamento.
+- GEO: clareza semântica e metadados, sem garantia de inclusão em respostas de IA.

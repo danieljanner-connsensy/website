@@ -1,0 +1,3 @@
+V17 — SEO, GEO & Performance
+Base: website-main (2).zip, histórico V20 e assets v22.
+Português padrão; inglês por escolha persistida. Canonical .com, favicon, metadados sociais, JSON-LD, sitemap, robots, 404, WebP. Layout e endpoint preservados. Consulte SEO-REPORT-V17.md e CHECKLIST-V17.md.

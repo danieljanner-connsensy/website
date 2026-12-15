@@ -7,12 +7,34 @@ const t=document.querySelector(".menu-toggle"),m=document.querySelector(".mobile
 
 const CONNSENSY_FORM_ENDPOINT = "https://script.google.com/macros/s/AKfycbyCCihNb-4IhCNFgYEmMt5JJwcJ1p0OEUxGqDuTz32jtZFka_Zvfa6AwnSTJsmpO-Ou4Q/exec";
 
+// Chave pública do site (não inserir a API Key privada aqui).
+const RECAPTCHA_SITE_KEY = "6LfJiEguAAAAAGZsElN-VDGYt_gb-pBGsVrKkmSu";
+const RECAPTCHA_ACTION = "CONTACT_FORM";
+let recaptchaLoading;
+function loadRecaptcha() {
+  if (!recaptchaLoading) {
+    recaptchaLoading = new Promise((resolve, reject) => {
+      if (RECAPTCHA_SITE_KEY === "COLE_A_SITE_KEY_AQUI") { reject(new Error("Site key missing")); return; }
+      const script = document.createElement("script");
+      script.src = "https://www.google.com/recaptcha/enterprise.js?render=" + encodeURIComponent(RECAPTCHA_SITE_KEY);
+      const timer = setTimeout(() => reject(new Error("reCAPTCHA timeout")), 15000);
+      script.onerror = () => { clearTimeout(timer); reject(new Error("reCAPTCHA unavailable")); };
+      script.onload = () => {
+        if (!window.grecaptcha?.enterprise) { clearTimeout(timer); reject(new Error("reCAPTCHA unavailable")); return; }
+        grecaptcha.enterprise.ready(() => { clearTimeout(timer); resolve(); });
+      };
+      document.head.appendChild(script);
+    }).catch(error => { recaptchaLoading = null; throw error; });
+  }
+  return recaptchaLoading;
+}
 const contactForm = document.getElementById("contact-form");
 const formStatus = document.getElementById("form-status");
 
 if (contactForm && formStatus) {
   contactForm.addEventListener("submit", async (event) => {
     event.preventDefault();
+    if (contactForm.classList.contains("is-sending")) return;
 
     formStatus.className = "form-status";
     formStatus.textContent = "";
@@ -53,13 +75,23 @@ if (contactForm && formStatus) {
 
     contactForm.classList.add("is-sending");
 
+    const submitButton = contactForm.querySelector('[type="submit"]');
+    if (submitButton) submitButton.disabled = true;
     try {
-      await fetch(CONNSENSY_FORM_ENDPOINT, {
+      await loadRecaptcha();
+      const token = await grecaptcha.enterprise.execute(RECAPTCHA_SITE_KEY, { action: RECAPTCHA_ACTION });
+      if (!token) throw new Error("Missing reCAPTCHA token");
+      formData.set("recaptchaToken", token);
+      const response = await fetch(CONNSENSY_FORM_ENDPOINT, {
         method: "POST",
         body: formData,
-        mode: "no-cors"
+        mode: "cors",
+        credentials: "omit"
       });
 
+      if (!response.ok) throw new Error("HTTP error");
+      const result = await response.json();
+      if (result.ok !== true) throw new Error("Submission rejected");
       contactForm.reset();
       formStatus.classList.add("success");
       formStatus.textContent =
@@ -67,9 +99,10 @@ if (contactForm && formStatus) {
     } catch (error) {
       formStatus.classList.add("error");
       formStatus.textContent =
-        (window.CONNSENSY_LANG === "en" ? "We could not send your message right now. You can also contact Daniel or Gabriel directly using the details in this section." : "Não foi possível enviar agora. Você também pode falar diretamente com Daniel ou Gabriel pelos contatos desta seção.");
+        (window.CONNSENSY_LANG === "en" ? "We could not confirm that your message was accepted. You can also contact Daniel or Gabriel directly using the details in this section." : "Não foi possível confirmar a aceitação da mensagem. Você também pode falar diretamente com Daniel ou Gabriel pelos contatos desta seção.");
     } finally {
       contactForm.classList.remove("is-sending");
+      if (submitButton) submitButton.disabled = false;
     }
   });
 
@@ -137,6 +170,8 @@ const I18N = {
 Object.assign(I18N.en, {"Tecnologia ultrassônica sem partes móveis, com recursos integrados de orientação e nivelamento. Desenvolvido para simplificar a instalação e ampliar as possibilidades de monitoramento.": "Ultrasonic technology with no moving parts and integrated orientation and leveling features. Designed to simplify installation and expand monitoring capabilities.", "Principais características": "Key specifications", "Grau de proteção": "IP rating", "Especificações de projeto sujeitas à validação final.": "Design specifications subject to final validation.", "Converse sobre sua aplicação →": "Discuss your application →", "TECNOLOGIA DE PONTA": "ADVANCED TECHNOLOGY", "Tecnologia ultrassônica": "Ultrasonic technology", "Medição de vento sem partes móveis.": "Wind measurement with no moving parts.", "Orientação integrada": "Integrated orientation", "Bússola digital para referência de norte.": "Digital compass for north reference.", "Nivelamento integrado": "Integrated leveling", "Inclinômetro para auxiliar a instalação.": "Inclinometer for installation assistance.", "Monitoramento ambiental": "Environmental monitoring", "Hardware preparado para futura integração de sensores de temperatura, umidade e pressão barométrica.": "Hardware designed for future integration of temperature, humidity and barometric pressure sensors.", "Comunicação industrial": "Industrial communication", "Interfaces RS-485 ou CAN.": "RS-485 or CAN interfaces.", "Robustez": "Robust design", "Projetado para ambientes exigentes.": "Designed for demanding environments."});
 Object.assign(I18N.pt, {"Tecnologia ultrassônica sem partes móveis, com recursos integrados de orientação e nivelamento. Desenvolvido para simplificar a instalação e ampliar as possibilidades de monitoramento.": "Tecnologia ultrassônica sem partes móveis, com recursos integrados de orientação e nivelamento. Desenvolvido para simplificar a instalação e ampliar as possibilidades de monitoramento.", "Principais características": "Principais características", "Grau de proteção": "Grau de proteção", "Especificações de projeto sujeitas à validação final.": "Especificações de projeto sujeitas à validação final.", "Converse sobre sua aplicação →": "Converse sobre sua aplicação →", "TECNOLOGIA DE PONTA": "TECNOLOGIA DE PONTA", "Tecnologia ultrassônica": "Tecnologia ultrassônica", "Medição de vento sem partes móveis.": "Medição de vento sem partes móveis.", "Orientação integrada": "Orientação integrada", "Bússola digital para referência de norte.": "Bússola digital para referência de norte.", "Nivelamento integrado": "Nivelamento integrado", "Inclinômetro para auxiliar a instalação.": "Inclinômetro para auxiliar a instalação.", "Monitoramento ambiental": "Monitoramento ambiental", "Hardware preparado para futura integração de sensores de temperatura, umidade e pressão barométrica.": "Hardware preparado para futura integração de sensores de temperatura, umidade e pressão barométrica.", "Comunicação industrial": "Comunicação industrial", "Interfaces RS-485 ou CAN.": "Interfaces RS-485 ou CAN.", "Robustez": "Robustez", "Projetado para ambientes exigentes.": "Projetado para ambientes exigentes."});
 I18N.en["Transformamos sensoriamento em inteligência."] = "We turn sensing into intelligence.";
+Object.assign(I18N.en, {"Proteção contra spam: Google reCAPTCHA.": "Spam protection: Google reCAPTCHA.", "Privacidade": "Privacy", "Termos": "Terms"});
+Object.assign(I18N.pt, {"Proteção contra spam: Google reCAPTCHA.": "Proteção contra spam: Google reCAPTCHA.", "Privacidade": "Privacidade", "Termos": "Termos"});
 const i18nOriginalText = new WeakMap();
 const normalizeI18n = value => value.replace(/\s+/g, " ").trim();
 

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head><meta name="robots" content="noindex, nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Clara · ConnSensy | V27.0</title>
+<style>
+:root{--navy:#102b48;--ink:#17354b;--muted:#61788c;--blue:#1169c9;--sky:#e9f3fc;--line:#dce6ee;--page:#f4f7fa;--white:#fff;--teal:#107e86;--shadow:0 12px 36px #17354b0c}
+*{box-sizing:border-box}body{margin:0;background:var(--page);font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--ink);font-size:15px;line-height:1.5}
+button,input,textarea,select{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.55}button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #76b4fb;outline-offset:3px}
+header{height:76px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(28px,calc((100vw - 1280px)/2));gap:20px}
+.brand{display:flex;align-items:center;gap:18px;min-width:0}.brand img{width:122px;height:55px;object-fit:contain}.brand-divider{width:1px;height:34px;background:var(--line)}.studio-name{font-weight:750;font-size:19px;letter-spacing:-.6px;white-space:nowrap}.studio-name small{display:block;font-size:11px;color:var(--muted);font-weight:500;letter-spacing:.1px}.header-actions{display:flex;align-items:center;gap:12px}.lang{font-size:13px;background:white;border:1px solid var(--line);border-radius:8px;padding:8px 10px;color:var(--navy);font-weight:650}.offline{font-size:12px;color:var(--teal);white-space:nowrap;display:flex;align-items:center;gap:6px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#25a590;flex:none}
+main{max-width:1280px;margin:auto;padding:28px 28px 24px}.intro{display:flex;justify-content:space-between;gap:20px;align-items:flex-end;margin:0 0 23px}.eyebrow{font-size:11px;letter-spacing:1.6px;color:var(--blue);font-weight:750;text-transform:uppercase;margin:0 0 5px}h1{font-size:clamp(26px,3.1vw,40px);letter-spacing:-1.5px;line-height:1.14;margin:0 0 8px;color:var(--navy);font-weight:730}.intro p:last-child{color:var(--muted);margin:0;font-size:14px}.outline{background:white;border:1px solid var(--line);border-radius:9px;padding:9px 14px;font-size:13px;font-weight:650;color:var(--navy);white-space:nowrap}.outline:hover{background:#eaf3fa;border-color:#adc9e2}
+.workspace{display:grid;grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr);gap:18px;align-items:stretch}.panel{border:1px solid var(--line);background:white;border-radius:17px;overflow:hidden;box-shadow:var(--shadow);min-width:0}.portrait{display:flex;flex-direction:column;position:relative;background:linear-gradient(150deg,#fff 10%,#f0f7fc 65%,#e2edf7 100%);min-height:590px}.portrait-head{display:flex;align-items:start;justify-content:space-between;padding:24px 26px 0;position:relative;z-index:2;gap:12px}.portrait-head h2{font-size:27px;line-height:1;letter-spacing:-.8px;margin:0 0 6px;color:var(--navy)}.portrait-head p{font-size:12px;color:var(--muted);margin:0}.state-pill{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:600;background:#ffffffcb;color:#276578;border:1px solid #d4e5ef;padding:7px 10px;border-radius:40px;white-space:nowrap}.stage-wrap{flex:1;display:grid;place-items:end center;position:relative;min-height:0;overflow:hidden}.stage-wrap:before{content:"";position:absolute;width:84%;aspect-ratio:1;border:1px solid #c7dfef;border-radius:50%;top:7%;left:8%;opacity:.7}.stage-wrap:after{content:"";position:absolute;width:112%;aspect-ratio:1;border:1px solid #d4e6f2;border-radius:50%;top:0;left:-6%;opacity:.7;pointer-events:none}.stage{width:min(100%, 510px);aspect-ratio:1;position:relative;z-index:1;overflow:hidden;align-self:end;isolation:isolate}.stage video,.stage img,.stage canvas{width:100%;height:100%;position:absolute;inset:0;object-fit:contain;transform-origin:center;pointer-events:none}.stage video{visibility:hidden;opacity:1}.stage video.active{visibility:visible}.stage canvas{z-index:3}.stage canvas[hidden],.stage img[hidden]{display:none}.stage img{transform:translateY(7.5%) scale(1.16)}.portrait-foot{z-index:2;border-top:1px solid #d7e4ee;background:#ffffffdb;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:65px}.portrait-foot strong{display:block;font-size:13px;color:var(--navy)}.portrait-foot small{color:var(--muted);font-size:11px}.icon-btn{display:inline-flex;align-items:center;justify-content:center;background:white;border:1px solid var(--line);border-radius:10px;padding:8px 12px;color:var(--navy);font-size:12px;font-weight:650;gap:8px}.icon-btn:hover{background:#eaf3fa}
+.chat{display:flex;flex-direction:column;height:610px}.chat-header{padding:19px 24px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px}.avatar-icon{height:39px;width:39px;flex:none;display:grid;place-items:center;border-radius:12px;background:#eaf3fd;color:var(--blue);font-size:16px;font-weight:800;letter-spacing:-1px}.chat-header h2{margin:0;font-size:16px;color:var(--navy)}.chat-header p{margin:2px 0 0;color:var(--muted);font-size:12px}.chat-header .outline{margin-left:auto}.messages{overflow-y:auto;flex:1;padding:22px 24px;min-height:0;overscroll-behavior:contain;scrollbar-color:#c6d7e4 transparent;scrollbar-width:thin;display:flex;flex-direction:column;gap:18px}.message{display:flex;gap:10px;align-items:flex-start;max-width:95%;flex-shrink:0}.message.user{align-self:flex-end;max-width:88%;flex-direction:row-reverse}.message .mini{height:29px;width:29px;background:#e8f2fc;color:var(--blue);border-radius:9px;display:grid;place-items:center;font-size:11px;font-weight:800;flex:none;margin-top:5px}.message.user .mini{display:none}.bubble-wrap{min-width:0}.sender{color:var(--muted);font-size:11px;margin:0 0 4px}.bubble{white-space:pre-wrap;overflow-wrap:anywhere;padding:12px 15px;background:#f0f5f9;border-radius:3px 13px 13px 13px;line-height:1.55;font-size:14px;color:#253d51}.user .bubble{border-radius:13px 3px 13px 13px;background:#e0eefe;color:#153b61}.user .sender{text-align:right}.typing{color:var(--muted);font-size:13px;margin:0 0 0 39px}.typing[hidden]{display:none}
+.shortcuts{display:flex;flex-wrap:wrap;gap:8px;padding:0 24px 16px}.chip{border:1px solid #cbddec;background:white;padding:8px 13px;border-radius:9px;color:#19558b;font-size:12px;font-weight:650;text-align:left}.chip:hover{background:#e9f3fe;border-color:#98bde4}.composer{padding:15px 24px 14px;border-top:1px solid var(--line);background:#fff}.input-box{display:flex;gap:8px;align-items:flex-end;border:1px solid #b9cee0;border-radius:12px;padding:8px;background:#fff;box-shadow:0 2px 6px #213b5308}.input-box:focus-within{border-color:#6a9ed6;box-shadow:0 0 0 3px #e0edff}.input-box textarea{display:block;min-height:42px;max-height:100px;border:0;background:transparent;outline:0;resize:none;width:100%;padding:9px 9px;color:var(--ink);font-size:14px}.input-box textarea:focus-visible{outline:0}.send{background:var(--blue);border:0;color:white;border-radius:9px;min-width:44px;height:44px;font-size:18px;font-weight:700}.send:hover{background:#0758ae}.composer-bottom{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:9px;font-size:11px;color:var(--muted)}.text-btn{border:0;padding:0;background:none;color:var(--blue);font-size:12px;font-weight:660;text-align:left}.text-btn:hover{text-decoration:underline}
+.tools{display:grid;grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr);gap:18px;margin-top:18px}.tool-card{padding:17px 20px}.tool-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.tool-title h2{font-size:14px;color:var(--navy);margin:0}.tool-title span{font-size:11px;color:var(--muted)}.state-buttons{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.state-button{border:1px solid var(--line);border-radius:8px;background:white;padding:9px 5px;color:var(--muted);font-size:12px;font-weight:650}.state-button.active{background:#e6f1fe;border-color:#a8c9ed;color:#145da9}.state-button:hover{background:#edf5fa}.technical{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-top:12px;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;word-break:break-word}.lead-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px 14px}.lead-grid div{min-width:0}.lead-grid dt{font-size:10px;text-transform:uppercase;letter-spacing:.65px;color:var(--muted);margin-bottom:3px}.lead-grid dd{font-size:13px;color:var(--navy);font-weight:650;margin:0;overflow-wrap:anywhere}.lead-actions{display:flex;align-items:center;gap:10px;margin-top:12px}.lead-actions .outline{font-size:12px;padding:7px 10px}.lead-actions small{font-size:11px;color:var(--muted)}footer{color:var(--muted);font-size:11px;margin:17px 0 0;text-align:center}.error{color:#983627!important}
+dialog{border:1px solid var(--line);border-radius:18px;color:var(--ink);width:min(95vw,470px);padding:25px;box-shadow:0 18px 70px #122b4860}dialog::backdrop{background:#102b486b}dialog h2{color:var(--navy);margin:0 0 8px;letter-spacing:-.7px;font-size:24px}dialog p{font-size:13px;color:var(--muted);margin:0 0 16px}dialog label{font-weight:650;font-size:13px;display:block;margin:12px 0 5px}dialog input:not([type=checkbox]){width:100%;border:1px solid #b9cee0;border-radius:8px;padding:10px 12px;color:var(--ink)}.consent{display:flex!important;align-items:flex-start;gap:9px;line-height:1.4;font-weight:500!important}.consent input{margin-top:3px;accent-color:var(--blue)}.dialog-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:18px}.primary{background:var(--blue);color:white;border:0;border-radius:8px;padding:10px 14px;font-size:13px;font-weight:650}.primary:hover{background:#0758ae}
+@media(max-width:900px){main{padding:23px 20px}.portrait{min-height:530px}.chat{height:560px}.portrait-head{padding:19px 16px 0}.portrait-head p{max-width:140px}.chat-header,.messages{padding-left:17px;padding-right:17px}.shortcuts,.composer{padding-left:17px;padding-right:17px}.state-pill{font-size:11px}.tool-card{padding:15px}.lead-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){header{height:65px;padding:0 14px;gap:7px}.brand{gap:9px}.brand img{width:87px;height:42px}.brand-divider{height:27px}.studio-name{font-size:15px}.studio-name small{font-size:10px}.offline{display:none}.lang{font-size:12px;padding:7px}.header-actions{gap:5px}main{padding:19px 12px}.intro{align-items:start;gap:7px;margin-bottom:17px}.intro h1{font-size:26px;letter-spacing:-1px}.intro p:last-child{font-size:12px}.intro .outline{font-size:0;padding:8px 11px}.intro .outline:before{content:"↻";font-size:19px}.workspace,.tools{grid-template-columns:1fr;gap:12px}.portrait{min-height:0}.portrait-head{padding:14px 17px 0}.portrait-head h2{font-size:22px}.portrait-head p{max-width:none}.stage{width:min(100%,300px);margin-top:-4px}.portrait-foot{padding:9px 14px;min-height:0}.chat{height:min(610px,78dvh);min-height:420px}.chat-header{padding-top:13px;padding-bottom:13px}.messages{padding-top:16px}.shortcuts{padding-bottom:12px;gap:6px}.chip{padding:7px 10px;font-size:12px}.composer{padding-top:10px;padding-bottom:10px}.composer-bottom{font-size:10px}.tools{margin-top:12px}.lead-grid{grid-template-columns:repeat(2,minmax(0,1fr))}footer{padding:0 12px}.message{max-width:100%}.state-buttons button{font-size:11px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+.view-mode{font-size:12px;padding:8px 11px}.visitor-view .tools{display:none}.visitor-view .portrait-foot strong{display:none}.visitor-view .workspace{margin-bottom:24px}.score-line{font-size:11px;color:var(--muted);margin:-5px 0 12px}.contact-preview{background:#f1f6fa;border:1px solid #dce6ee;border-radius:9px;padding:12px 14px;font-size:12px;margin:12px 0}.contact-preview>strong{display:block;margin-bottom:5px;color:var(--navy)}#contactPreview{color:var(--muted);line-height:1.55;overflow-wrap:anywhere}dialog{max-height:90dvh;overflow-y:auto}dialog select,dialog textarea{width:100%;border:1px solid #b9cee0;border-radius:8px;padding:9px 12px;color:var(--ink);background:#fff}dialog textarea{resize:vertical}.chip[data-key="yesContact"],.chip[data-key="team"]{background:#e8f2fc;border-color:#a8c9ed;color:#145da9}.chip[data-key="skipQuestion"],.chip[data-key="skip"]{font-weight:500;color:#657c8f;background:#f8fafc}.lead-grid dd{overflow-wrap:anywhere}
+@media(max-width:680px){.view-mode{font-size:10px;max-width:89px;white-space:normal;padding:5px 7px;line-height:1.15}.header-actions{gap:5px}.contact-preview{font-size:11px}dialog{padding:18px}.lead-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.ai-panel{display:flex;align-items:center;flex-wrap:wrap;gap:8px 13px;background:white;border:1px solid var(--line);border-radius:12px;padding:11px 15px;margin-bottom:15px;font-size:12px}
+.ai-panel label{font-weight:700;color:var(--navy)}.ai-panel select{padding:6px 9px;border:1px solid #cbddec;border-radius:7px;color:var(--navy);background:white;font-size:12px}.ai-status{color:var(--muted);margin-left:auto}.ai-warning{width:100%;color:var(--muted);font-size:11px}.ai-warning.live{color:#965415}.ai-error{padding:8px 12px;margin:0 24px 8px;background:#fff1e5;color:#924710;border-radius:8px;font-size:12px}.visitor-view .ai-panel{display:none}@media(max-width:680px){.ai-status{margin-left:0;width:100%}.ai-error{margin-left:12px;margin-right:12px}}
+
+.usage-panel{width:100%;border-top:1px solid var(--line);padding-top:9px}
+.usage-panel[hidden]{display:none}
+.usage-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.usage-card{border:1px solid var(--line);border-radius:8px;padding:8px 11px;background:#f7fafc;min-width:0}
+.usage-card strong{display:block;font-size:17px;line-height:1.3;color:var(--navy);font-variant-numeric:tabular-nums}
+.usage-card span{font-size:10px;color:var(--muted);display:block}
+.usage-details{font-size:11px;color:var(--muted);line-height:1.5;margin-top:6px;overflow-wrap:anywhere}
+@media(max-width:680px){.usage-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sync-status{flex-basis:100%;font-size:.8rem;line-height:1.45;color:var(--muted);overflow-wrap:anywhere;margin:0}.sync-status[data-state="sent"]{color:#147968;font-weight:600}.sync-status[data-state="retry"]{color:#9a5b1c}
+/* V25.1: the character and the white conversation panel are two distinct visual elements.
+   The iframe and the portrait are transparent, preserving the actual site behind Clara. */
+html:has(body.clara-embed),body.clara-embed{height:100%;margin:0;overflow:hidden;background:transparent!important}
+.clara-embed>header,.clara-embed .intro,.clara-embed .tools,.clara-embed footer{display:none!important}
+.clara-embed main{height:100%;max-width:none;padding:0;overflow:hidden;display:flex;flex-direction:column}
+.clara-embed .workspace{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,.73fr) minmax(0,1fr);gap:0;align-items:end}
+.clara-embed .portrait{height:auto;min-height:0;align-self:end;border:0;border-radius:0;overflow:visible;box-shadow:none;background:transparent;display:block;pointer-events:none}
+.clara-embed .portrait-head,.clara-embed .portrait-foot{display:none!important}
+.clara-embed .stage-wrap{height:auto;min-height:0;display:block;overflow:visible}
+.clara-embed .stage-wrap::before,.clara-embed .stage-wrap::after{display:none!important}
+.clara-embed .stage{width:100%;max-width:380px;aspect-ratio:1;margin:0 auto;align-self:end;background:transparent}
+.clara-embed .chat{height:100%;min-height:0;overflow:hidden;display:flex;flex-direction:column;align-self:stretch;border:1px solid #d2e0eb;border-radius:18px;background:white;box-shadow:0 7px 16px #0b234126}
+.clara-embed .chat-header{padding:13px 14px;gap:9px;flex:none;border-bottom:1px solid var(--line)}
+.clara-embed .chat-header h2{font-size:16px;line-height:1.15}
+.clara-embed .chat-header p{font-size:10px;margin-top:4px}
+.clara-embed .avatar-icon{height:35px;width:35px;border-radius:10px;background:#eaf3fd;font-size:16px}
+.clara-embed #contact{font-size:11px;padding:7px 9px;white-space:normal;line-height:1.2;margin-left:auto}
+.clara-embed .embed-close{width:31px;height:31px;flex:none;padding:0;font-size:21px;line-height:1;color:#31516b;background:#fff;border:1px solid #d9e4ed;border-radius:8px}
+.clara-embed .embed-close:hover{background:#ecf4fa}
+.clara-embed .pilot-tools{border-bottom:1px solid var(--line);flex:none;background:#f6f9fb;color:var(--muted);font-size:10px}
+.clara-embed .pilot-tools summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:7px;padding:7px 13px}
+.clara-embed .pilot-tools summary::-webkit-details-marker{display:none}
+.clara-embed .pilot-tools summary span:last-child{font-size:11px;color:#245b8b;font-weight:650;white-space:nowrap}
+.clara-embed .pilot-tools summary span:last-child::after{content:'  ▾'}
+.clara-embed .pilot-tools[open] summary span:last-child::after{content:'  ▴'}
+.clara-embed .pilot-tools summary:focus-visible{outline-offset:-3px}
+.clara-embed .ai-panel{margin:0;padding:6px 13px 9px;border:0;border-radius:0;background:transparent;gap:4px 8px;font-size:11px;flex:none}
+.clara-embed .ai-panel label{font-size:11px}.clara-embed .ai-panel select{font-size:11px;padding:5px 8px}
+.clara-embed .ai-status,.clara-embed .usage-panel,.clara-embed .ai-warning{display:none!important}
+.clara-embed .embed-new{margin-left:auto;padding:6px 10px;font-size:11px}
+.clara-embed .messages{padding:14px 13px;gap:12px}
+.clara-embed .message .mini{width:24px;height:24px;border-radius:7px}
+.clara-embed .bubble{font-size:13px;padding:10px 12px}.clara-embed .sender{font-size:10px}
+.clara-embed .shortcuts{padding:6px 13px 10px;max-height:92px;overflow:auto;flex:none;gap:5px}
+.clara-embed .chip{padding:7px 9px;font-size:11px;line-height:1.3}
+.clara-embed .composer{padding:9px 12px;flex:none}
+.clara-embed .input-box{padding:5px}.clara-embed .input-box textarea{font-size:16px;min-height:36px;padding:7px;max-height:75px}
+.clara-embed .send{height:39px;min-width:39px}
+.clara-embed .composer-bottom{font-size:10px;gap:6px;margin-top:5px}
+.clara-embed .composer-bottom [data-i="enter"]{display:none}
+.clara-embed .ai-error{margin:0 12px 5px;font-size:11px;padding:6px 8px}
+.clara-embed .embed-sync{flex:none;padding:7px 12px;border-top:1px solid var(--line);background:#f7fbff;display:flex;flex-wrap:wrap;align-items:center;gap:5px}
+.clara-embed .embed-sync[hidden]{display:none!important}.clara-embed .embed-sync .outline{font-size:11px;padding:7px 9px;white-space:normal}
+.clara-embed .embed-sync .sync-status{font-size:10px}
+@media(max-width:640px){
+ .clara-embed .workspace{display:flex;flex-direction:column;align-items:stretch}
+ .clara-embed .portrait{height:clamp(102px,18dvh,150px);flex:none;align-self:flex-start;width:clamp(102px,18dvh,150px);margin-left:12px}
+ .clara-embed .stage{width:100%;max-width:none;margin:0}
+ .clara-embed .chat{flex:1;height:auto;min-height:0;align-self:stretch;width:100%;border-radius:16px}
+ .clara-embed .chat-header{padding:9px 10px}.clara-embed .chat-header p{font-size:10px}
+ .clara-embed .avatar-icon{display:none}.clara-embed .shortcuts{max-height:76px}
+ .clara-embed #contact{max-width:105px}
+}
+@media(max-width:640px) and (max-height:490px){
+ .clara-embed .portrait{height:93px;width:93px}
+ .clara-embed .shortcuts{max-height:62px}
+}
+@media(max-width:640px) and (max-height:385px){
+ .clara-embed .portrait{display:none}
+ .clara-embed .shortcuts{max-height:46px}
+}
+/* Keep the composer completely tappable; the visible attribution replaces the floating badge. */
+.grecaptcha-badge { visibility: hidden; }
+#startStage[hidden] {display:none!important}
+.captcha-disclosure {color:#4a6579;font-size:10px;line-height:1.4;margin:4px 0 0;white-space:normal}
+.captcha-disclosure a {color:#245b8b;text-decoration:underline;text-underline-offset:2px}
+.captcha-disclosure a:focus-visible {outline:2px solid #2363b1;outline-offset:2px}
+.ai-engine-status {font-size:12px;color:#245b8b}
+
+#reset{font-size:16px;flex:none;padding:5px 9px} #privacyLink{white-space:nowrap;color:#245b8b} #leadDelivery{color:#245b8b} [hidden]{display:none!important}
+</style>
+
+
+<style>
+body.clara-embed{display:flex;flex-direction:column;background:#f3f7fa!important} body.clara-embed main{flex:1;min-height:0;height:auto;max-width:1100px;width:100%;align-self:center;padding:12px;box-sizing:border-box} .clara-embed .usage-panel:not([hidden]){display:block!important;max-height:160px;overflow:auto} #stageGate{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 12px;background:#e3eff8;color:#164b75;border-bottom:1px solid #c6d8e4;font:600 12px system-ui;flex-shrink:0} #stageGate button{cursor:pointer;border:0;border-radius:7px;padding:8px 12px;background:#18547c;color:#fff;font:inherit} #stageGate button:disabled{opacity:.65;cursor:wait} #stageGateMsg{font-weight:400;overflow-wrap:anywhere} #embedClose{display:none!important}
+</style>
+<style>
+body.clara-framed{background:transparent!important}
+.clara-framed main{max-width:none;padding:4px;height:100%}
+.clara-framed #embedClose{display:block!important}
+.clara-framed main > .ai-panel{display:none}
+.clara-framed #stageGate{padding:6px 10px;gap:4px 7px;font-size:10px;border-radius:0}
+.clara-framed #stageBadge{max-width:100%}
+.clara-framed #stageGate button{padding:6px 9px;font-size:11px}
+.clara-framed .usage-panel:not([hidden]){max-height:105px;overflow:auto}
+.clara-framed .embed-sync{max-height:29dvh;overflow:auto}
+@media(max-width:640px){.clara-framed .portrait{height:clamp(72px,13dvh,110px);width:clamp(72px,13dvh,110px)}}
+@media(max-height:410px){.clara-framed .portrait{display:none}}
+</style>
+</head>
+<body class="clara-embed clara-framed">
+<main>
+<select id="lang" hidden aria-label="Idioma"><option value="pt">PT</option><option value="en">EN</option></select>
+ <div class="workspace">
+  <section class="panel portrait" aria-label="Clara">
+   <div class="portrait-head"><div><h2>Clara</h2><p data-i="role">Consultora virtual ConnSensy</p></div><div class="state-pill"><span class="dot" id="motionDot"></span><span id="state">Preparando…</span></div></div>
+   <div class="stage-wrap"><div class="stage" id="stage"><img id="poster" src="/clara/studio-poster-v2652.webp" alt="Clara, consultora virtual ConnSensy"><canvas id="fade" width="640" height="640" hidden></canvas></div></div>
+   <div class="portrait-foot"><div><strong data-i="identity">Tecnologia de vento, com orientação humana.</strong><small id="aiVirtual">Consultora virtual com IA</small></div><button class="icon-btn" id="motion" data-i="pause">Pausar animação</button></div>
+  </section>
+  <section class="panel chat" aria-label="Conversa com Clara">
+   <div class="chat-header"><div class="avatar-icon" aria-hidden="true">C</div><div><h2>Clara</h2><p data-i="role">Consultora virtual ConnSensy</p></div><button id="contact" class="outline" data-i="contact">Falar com a equipe</button><button type="button" id="reset" class="outline" title="Nova conversa" aria-label="Nova conversa">↻</button><button type="button" id="embedClose" class="embed-close" aria-label="Minimizar Clara">×</button></div>
+   <div id="connection" role="status" style="padding:8px 12px;font-size:12px"><span id="connectionText">Conectando…</span> <button id="startStage" class="outline" type="button" hidden>Tentar novamente</button></div><div class="messages" id="messages" role="log" aria-live="polite" aria-relevant="additions"><p class="typing" id="typing" hidden data-i="typing">Clara está preparando a resposta…</p></div>
+   <div class="shortcuts" id="shortcuts"></div>
+   <div id="leadDelivery" role="status" hidden style="padding:6px 12px;font-size:12px"></div><div id="aiError" class="ai-error" role="alert" hidden></div>
+   <form id="composer" class="composer"><div class="input-box"><textarea id="message" rows="1" maxlength="1500" placeholder="Conte-me sobre sua aplicação…" aria-label="Mensagem / Message"></textarea><button class="send" type="submit" id="send" disabled aria-label="Enviar / Send" title="Enviar / Send">➤</button></div><div class="composer-bottom"><span id="aiNotice">Evite informações sigilosas.</span><a href="/clara/privacidade.html" target="_blank" rel="noopener" id="privacyLink">Privacidade</a></div><p class="captcha-disclosure" id="captchaDisclosure"><span id="captchaText">Este site é protegido pelo reCAPTCHA.</span> <a id="captchaPrivacy" href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Privacidade</a> · <a id="captchaTerms" href="https://policies.google.com/terms" target="_blank" rel="noopener noreferrer">Termos do Google</a></p></form>
+  </section>
+ </div>
+</main>
+<script src="/clara/config.js?v=27.0-site1" defer></script>
+<script src="/clara/clara-v27.0.js?v=27.0-site1" defer></script>
+</body></html>

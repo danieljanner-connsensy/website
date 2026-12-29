@@ -1,0 +1,41 @@
+/* ConnSensy V27.0: launcher and non-modal conversation overlay. */
+#clara-launcher[hidden],#clara-dialog:not([open]){display:none!important}
+/* Invitation: only the speech bubble and CTA have surfaces. */
+#clara-launcher{--portrait:240px;position:fixed;right:24px;bottom:max(19px,env(safe-area-inset-bottom));z-index:1200;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;width:var(--portrait);border:0;padding:0;margin:0;background:transparent!important;box-shadow:none;color:#122b48;font:inherit;cursor:pointer;isolation:isolate;pointer-events:none;-webkit-tap-highlight-color:transparent}
+.clara-greeting,.clara-launcher-figure,.clara-launcher-cta{pointer-events:auto}
+.clara-greeting{position:relative;z-index:2;align-self:flex-start;margin:0 0 12px 0;max-width:100%;display:block;background:white;border:1px solid #d9e6f1;border-radius:16px 16px 16px 4px;padding:10px 15px;font-size:14px;line-height:1.35;font-weight:650;white-space:nowrap;color:#153d61;box-shadow:0 4px 18px #061d3629}
+.clara-greeting::after{content:"";position:absolute;left:23px;bottom:-7px;width:12px;height:12px;transform:rotate(45deg);background:white;border-right:1px solid #d9e6f1;border-bottom:1px solid #d9e6f1}
+.clara-launcher-figure{width:var(--portrait);aspect-ratio:1;position:relative;display:block;overflow:hidden;isolation:isolate;filter:drop-shadow(0 4px 7px #041a3b35)}
+.clara-launcher-figure img,.clara-launcher-figure video{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain;border:0;border-radius:0;background:transparent;pointer-events:none}
+.clara-launcher-figure video{visibility:hidden}
+.clara-launcher-figure video.is-playing{visibility:visible}
+.clara-launcher-poster.is-hidden{visibility:hidden}
+.clara-launcher-cta{position:relative;z-index:2;margin-top:-9px;display:flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:10px 18px;max-width:100%;border:1px solid #ffffff40;border-radius:24px;background:linear-gradient(135deg,#0876d7,#0753b4);color:#fff;font-size:14px;font-weight:700;line-height:1.3;white-space:nowrap;box-shadow:0 6px 18px #052b644d;transition:background .15s,box-shadow .15s,transform .15s}
+.clara-cta-arrow{font-size:22px;line-height:.85;font-weight:500}
+#clara-launcher:hover .clara-launcher-cta{background:#0753b4;box-shadow:0 8px 24px #052b6466;transform:translateY(-2px)}
+/* No colored backdrop or frame around character; the only white surface lives inside chat. */
+#clara-dialog{position:fixed;inset:auto 19px max(16px,env(safe-area-inset-bottom)) auto;margin:0;padding:0;border:0;border-radius:0;box-shadow:none;max-width:calc(100vw - 38px);width:790px;height:min(620px,calc(100dvh - 36px));max-height:calc(100dvh - 36px);background:transparent!important;color:#122b48;overflow:visible;display:flex;flex-direction:column;font-family:Inter,"Segoe UI",Arial,sans-serif;z-index:1201}
+#clara-dialog::backdrop{background:transparent}
+#clara-dialog iframe{display:block;border:0;flex:1;width:100%;height:100%;min-height:0;background:transparent!important;color-scheme:light}
+#clara-loading{position:absolute;bottom:0;right:0;width:min(100%,453px);min-height:88px;z-index:1;border:1px solid #d3e1ee;border-radius:15px;background:#fff;box-shadow:0 7px 25px #071e3e29;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;color:#405f78;font-size:13px}
+#clara-loading[hidden]{display:none!important}
+#clara-close{border:1px solid #d5e1ec;background:white;width:34px;height:34px;border-radius:9px;color:#274968;font-size:23px;line-height:1;cursor:pointer;flex:none}
+#clara-launcher:focus-visible{outline:none}
+#clara-launcher:focus-visible .clara-launcher-cta,#clara-close:focus-visible{outline:3px solid #70bafb;outline-offset:3px}
+@media(max-width:640px){
+ #clara-launcher{--portrait:162px;bottom:max(12px,env(safe-area-inset-bottom));right:10px}
+ .clara-greeting{font-size:12px;padding:8px 10px;white-space:normal;margin-bottom:9px}
+ .clara-greeting::after{width:9px;height:9px;bottom:-5px;left:18px}
+ .clara-launcher-cta{min-height:42px;padding:10px 11px;font-size:12px;gap:5px}
+ #clara-dialog{width:calc(100vw - 18px);max-width:calc(100vw - 18px);right:9px;bottom:max(9px,env(safe-area-inset-bottom));height:min(710px,calc(100dvh - 18px));max-height:calc(100dvh - 18px)}
+ #clara-loading{width:100%}
+}
+@media(max-height:435px){
+ #clara-launcher{--portrait:130px;right:10px;bottom:9px}
+ .clara-greeting{font-size:11px;padding:7px 9px;white-space:normal;margin-bottom:8px}
+ .clara-launcher-cta{font-size:11px;padding:8px 10px;min-height:38px;gap:4px}
+}
+@media(prefers-reduced-motion:reduce){#clara-launcher:hover .clara-launcher-cta{transform:none}.clara-launcher-cta{transition:none}}
+
+#clara-dialog{height:min(700px,calc(100dvh - 36px))}
+@media(max-width:640px){#clara-dialog{height:min(750px,calc(100dvh - 18px))}}

@@ -1,4 +1,4 @@
-/* ConnSensy V27.0 — optional production launcher. */
+/* ConnSensy V27.1 — optional production launcher. */
 (() => {
   'use strict';
   const config=window.CLARA_PUBLIC_CONFIG;
@@ -17,6 +17,40 @@
   const idleVideo=button.querySelector('#clara-launch-idle');
   const welcomeVideo=button.querySelector('#clara-launch-welcome');
   const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)');
+  const alpha=window.CLARA_ALPHA;
+  const packed=!!alpha?.needsPacked();
+  const ios=/iPhone|iPad|iPod/i.test(navigator.userAgent||'')||(/Mac/i.test(navigator.platform||'')&&navigator.maxTouchPoints>1);
+  // If the helper fails to load on iOS, retain the transparent poster rather than native black video.
+  const motionAvailable=()=>!ios||packed;
+  let mask=null,maskCtx=null,renderer=null,maskFrame=null,maskLast=-1,maskVideo=null;
+  if(packed){
+    mask=document.createElement('canvas');mask.width=mask.height=320;mask.className='clara-launcher-mask';mask.hidden=true;
+    maskCtx=mask.getContext('2d',{alpha:true});button.querySelector('.clara-launcher-figure').append(mask);
+  }
+  function stopMaskFrame(){if(maskFrame!==null)cancelAnimationFrame(maskFrame);maskFrame=null;maskLast=-1;maskVideo=null}
+  function paintMask(clip,check=false){
+    if(!maskCtx)throw Error('Canvas indisponível');
+    if(!renderer)renderer=alpha.createRenderer(320);
+    // Decode first, then replace the previous visible frame.
+    const frame=renderer.frame(clip,check);
+    maskCtx.clearRect(0,0,320,320);maskCtx.drawImage(frame,0,0,320,320);
+    mask.hidden=false;
+  }
+  function animateMask(clip){
+    stopMaskFrame();maskVideo=clip;
+    function tick(){
+      maskFrame=null;
+      if(!visible()||currentClip!==clip||maskVideo!==clip||clip.paused||clip.ended)return;
+      try{
+        if(clip.readyState>=2){
+          const f=Math.floor(clip.currentTime*24+0.0001);
+          if(f!==maskLast){paintMask(clip);maskLast=f}
+        }
+      }catch{staticPortrait();return}
+      maskFrame=requestAnimationFrame(tick);
+    }
+    maskFrame=requestAnimationFrame(tick)
+  }
   let launcherEnabled=false, motionReady=false, currentClip=null, generation=0, welcomeTimer=null;
   let greeted=false, greeting=false, lastGreeting=0;
   let pendingClip=null;
@@ -24,41 +58,47 @@
   function visible(){return launcherEnabled&&!button.hidden&&!document.hidden}
   function staticPortrait(){
     generation++;pendingClip=null;currentClip=null;greeting=false;
-    for(const v of [idleVideo,welcomeVideo]){v.pause();v.classList.remove('is-playing')}
+    stopMaskFrame();if(mask)mask.hidden=true;
+    for(const v of [idleVideo,welcomeVideo]){v.pause();v.classList.remove('is-playing','is-decoding')}
     poster.classList.remove('is-hidden');
   }
   function stopLauncher(){
     clearTimeout(welcomeTimer);welcomeTimer=null;staticPortrait();
   }
   async function playLauncher(clip){
-    if(!visible()||reduceMotion.matches)return false;
+    if(!visible()||reduceMotion.matches||!motionAvailable()||pendingClip===clip)return false;
     if(currentClip===clip&&!clip.paused)return true;
     const ticket=++generation;pendingClip=clip;
     clip.muted=true;clip.defaultMuted=true;
+    if(packed)clip.classList.add('is-decoding');
+    let playTimeout;
     try{
       // Reset only the incoming video. The outgoing frame remains visible until the next is ready.
       clip.preload='auto';
-      if(!clip.getAttribute('src'))clip.src=clip===idleVideo?'/clara/launcher-idle.webm':'/clara/launcher-welcome.webm';
-      clip.currentTime=0;
-      await clip.play();
+      if(!clip.getAttribute('src')){const url=clip===idleVideo?'/clara/launcher-idle.webm':'/clara/launcher-welcome.webm';clip.src=packed?alpha.source(url,true):url}
+      if(!packed||clip.readyState>0)clip.currentTime=0;
+      if(packed)await Promise.race([clip.play(),new Promise((_,reject)=>{playTimeout=setTimeout(()=>reject(Error('Falha ao iniciar a mídia')),30000)})]);
+      else await clip.play();
       if(ticket!==generation){if(currentClip!==clip&&pendingClip!==clip)clip.pause();return false}
       if(!visible()||reduceMotion.matches){staticPortrait();return false}
+      if(packed){stopMaskFrame();paintMask(clip,true)}
       pendingClip=null;currentClip=clip;
       for(const v of [idleVideo,welcomeVideo]){
-        if(v!==clip){v.pause();v.classList.remove('is-playing')}
+        if(v!==clip){v.pause();v.classList.remove('is-playing','is-decoding')}
       }
-      clip.classList.add('is-playing');
+      if(packed)animateMask(clip);else clip.classList.add('is-playing');
       poster.classList.add('is-hidden');
       return true;
     }catch{
       if(ticket===generation)staticPortrait();
       else if(currentClip!==clip&&pendingClip!==clip)clip.pause();
       return false;
-    }
+    }finally{clearTimeout(playTimeout)}
   }
   function idleLauncher(){if(visible()&&!greeting&&!reduceMotion.matches)void playLauncher(idleVideo)}
   async function greetLauncher(){
-    if(!visible()||reduceMotion.matches||greeting)return;
+    if(!visible()||reduceMotion.matches||greeting||!motionAvailable())return;
+    if(packed&&pendingClip){if(!greeted&&welcomeTimer===null)welcomeTimer=setTimeout(()=>{welcomeTimer=null;void greetLauncher()},1000);return}
     if(greeted&&Date.now()-lastGreeting<greetingCooldown)return;
     clearTimeout(welcomeTimer);welcomeTimer=null;
     greeted=true;lastGreeting=Date.now();greeting=true;
@@ -66,7 +106,7 @@
     if(!ok&&visible()){greeting=false;lastGreeting=Date.now();idleLauncher()}
   }
   function startLauncher(){
-    if(!motionReady||!visible()||reduceMotion.matches)return;
+    if(!motionReady||!visible()||reduceMotion.matches||!motionAvailable())return;
     idleLauncher();
     if(!greeted&&welcomeTimer===null){
       welcomeTimer=setTimeout(()=>{welcomeTimer=null;void greetLauncher()},3000);
@@ -116,7 +156,7 @@
     initialized=false;loadFailed=false;loading.hidden=false;language();
     frame=document.createElement('iframe');
     frame.title=isEnglish()?'Clara virtual consultation':'Atendimento virtual da Clara';
-    frame.src='/clara/widget.html?lang='+(isEnglish()?'en':'pt');
+    frame.src='/clara/widget.html?v=27.1-alpha1&lang='+(isEnglish()?'en':'pt');
     frame.referrerPolicy='no-referrer';
     dialog.append(frame);
     clearTimeout(loadTimer);
